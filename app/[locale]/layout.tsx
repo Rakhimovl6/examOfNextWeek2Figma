@@ -9,6 +9,11 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing } from "@/src/i18n/routing";
 import { notFound } from "next/navigation";
 
+import img1 from '@/public/image 9.png'
+import Image from "next/image";
+import Header from "./Header";
+import Footer from "./Footer";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -32,17 +37,25 @@ export default async function RootLayout({ children, params }: Props) {
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+  const messages = (await import(`@/messages/${locale}.json`)).default;
   return (
     <html lang={locale}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Link href={"/about"}>About</Link>
-        <Link href={"/"}>Home</Link>
-        <Link href={"/contact"}>Contact</Link>
+
+
+
         <Suspense fallback={<Loading />}>
-          <NextIntlClientProvider>{children}</NextIntlClientProvider>
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            <header><Header /></header>
+            <main> {children}</main>
+            <footer><Footer /></footer>
+
+          </NextIntlClientProvider>
         </Suspense>
+
+
       </body>
     </html>
   );

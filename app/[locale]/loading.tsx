@@ -1,7 +1,9 @@
 import React from "react";
 
 const Loading = () => {
-  return <div>loading.....</div>;
+  return <div>
+    <p className="text-3xl">Loading...</p>
+  </div>;
 };
 
 export default Loading;
